@@ -1,46 +1,48 @@
 # php-encryption-tool
 
-CLI tool for encrypting and decrypting folders.
+A command-line tool for encrypting and decrypting entire folders, written in PHP 8 and compiled into a standalone executable with [PHPacker](https://github.com/phpacker/phpacker).
 
-![GitHub Stars](https://img.shields.io/github/stars/Ahmed-Osama2022/php-encryption-tool?style=social)
-![GitHub Forks](https://img.shields.io/github/forks/Ahmed-Osama2022/php-encryption-tool?style=social)
-![GitHub Issues](https://img.shields.io/github/issues/Ahmed-Osama2022/php-encryption-tool)
-![GitHub License](https://img.shields.io/github/license/Ahmed-Osama2022/php-encryption-tool)
+## Features
 
-This project is a command-line interface (CLI) tool designed to securely encrypt and decrypt entire folders on your system. It provides a simple and efficient way to protect sensitive data stored in directories. Ideal for users who need to safeguard their files and folders from unauthorized access.
+- Encrypt and decrypt whole folders with a password
+- Authenticated encryption (AES-256-CTR with HMAC-SHA256) and PBKDF2 key derivation
+- Chunked streaming, so large files don't have to fit in memory
+- Builds to a single binary, no PHP runtime needed to run it
 
-*   Encrypt entire folders with a strong cipher.
-*   Decrypt encrypted folders using the correct password.
-*   User-friendly command-line interface.
-*   Cross-platform compatibility (requires PHP).
+## Getting started
 
-## Installation
+This tool can only be used after you build it. The source isn't meant to be run directly.
 
-Clone the repository and navigate to the project directory.
+### 1. Clone and install dependencies
 
 ```bash
 git clone https://github.com/Ahmed-Osama2022/php-encryption-tool.git
 cd php-encryption-tool
+composer install
 ```
+
+### 2. Build
+
+```bash
+php build.php
+```
+
+`build.php` bundles the project into a `.phar` archive, then uses PHPacker (`phpacker/phpacker ^0.6.4`) to compile it into a standalone executable.
 
 ## Usage
 
-To encrypt a folder:
+Once the build has finished, use the generated binary on your own folders.
 
 ```bash
-php encrypt.php --folder /path/to/your/folder --password your_secret_password
+# Encrypt a folder
+./<binary-name> encrypt /path/to/folder
+
+# Decrypt a folder
+./<binary-name> decrypt /path/to/encrypted_folder
 ```
 
-To decrypt a folder:
-
-```bash
-php decrypt.php --folder /path/to/your/encrypted_folder --password your_secret_password
-```
-
-## Configuration
-
-This tool does not require any specific configuration files. All options are passed as command-line arguments.
+You'll be prompted for the password.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT
