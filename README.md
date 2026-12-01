@@ -34,11 +34,8 @@ php build.php
 Once the build has finished, use the generated binary on your own folders.
 
 ```bash
-# Encrypt a folder
-./<binary-name> encrypt /path/to/folder
-
-# Decrypt a folder
-./<binary-name> decrypt /path/to/encrypted_folder
+# Encrypt/Decrypt a folder
+./<binary-name> 
 ```
 
 You'll be prompted for the password.
